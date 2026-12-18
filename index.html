@@ -114,6 +114,17 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .tool{padding:12px 22px;border:1px solid var(--line);background:var(--panel);font-weight:600;transition:background .25s ease,border-color .25s ease,color .25s ease}
 .tool:hover{background:var(--red);border-color:var(--red);color:#000}
+/* Expertise (software icons) + What Can I Do For You (services), MD 2026-12-19 */
+.skill-blocks{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px;align-items:start}
+.skill-block h3{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;margin-top:12px}
+.skill-block h3::after{content:"";display:block;width:64px;height:5px;background:var(--red);margin-top:14px}
+.software-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.software{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);background:var(--panel);font-weight:700;transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease}
+.software:hover{background:var(--red);border-color:var(--red);color:#000;transform:translateY(-3px)}
+.software svg{width:48px;height:48px;flex:none;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.service-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media(max-width:860px){.skill-blocks{grid-template-columns:1fr;gap:44px}}
+@media(max-width:520px){.software-grid{grid-template-columns:1fr}}
 /* Red CTA bar — restored above Contact, WhatsApp button inside */
 .cta-bar{background:var(--red);color:#fff;padding:96px 0}
 .cta-bar h2{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;line-height:1.08}
@@ -383,10 +394,26 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 <h2>BSPA — Best Documentary Winner, <span class="red">2024</span></h2>
 <p class="lead" style="margin-top:16px">Award-winning documentary storytelling in sport — BSPA Best Documentary, 2024.</p>
 </div>
-<div class="tools reveal">
-<span class="tool">Adobe Premiere Pro</span><span class="tool">After Effects</span><span class="tool">DaVinci Resolve</span>
-<span class="tool">Final Cut Pro</span><span class="tool">Live Broadcast Editing</span><span class="tool">Highlights</span>
-<span class="tool">Documentary Editing</span><span class="tool">Motion Graphics</span><span class="tool">Color Grading</span>
+<div class="skill-blocks">
+<div class="skill-block">
+<span class="eyebrow reveal">Expertise</span>
+<h3 class="reveal">Software I Work With</h3>
+<div class="software-grid">
+<span class="software tool"><svg viewBox="0 0 48 48" role="img" aria-label="Adobe Premiere Pro icon"><rect width="48" height="48" rx="9" fill="#00005B"/><text x="24" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#9999FF">Pr</text></svg>Adobe Premiere Pro</span>
+<span class="software tool"><svg viewBox="0 0 48 48" role="img" aria-label="Adobe After Effects icon"><rect width="48" height="48" rx="9" fill="#00005B"/><text x="24" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#D8A1FF">Ae</text></svg>After Effects</span>
+<span class="software tool"><svg viewBox="0 0 48 48" role="img" aria-label="DaVinci Resolve icon"><rect width="48" height="48" rx="9" fill="#111"/><g transform="translate(24 24)"><path d="M0 0 L0-15 A15 15 0 0 1 13 7.5 Z" fill="#F5A623"/><path d="M0 0 L13 7.5 A15 15 0 0 1-13 7.5 Z" fill="#E32636"/><path d="M0 0 L-13 7.5 A15 15 0 0 1 0-15 Z" fill="#2E9CCA"/><circle r="6.5" fill="#111"/><circle r="3" fill="#fff"/></g></svg>DaVinci Resolve</span>
+<span class="software tool"><svg viewBox="0 0 48 48" role="img" aria-label="Final Cut Pro icon"><rect width="48" height="48" rx="9" fill="#1a1a1a"/><rect x="9" y="18" width="30" height="20" rx="3" fill="#333"/><path d="M9 18 L12 10 H39 L36 18 Z" fill="#444"/><path d="M15 10 L19 18 M23 10 L27 18 M31 10 L35 18" stroke="#fff" stroke-width="3"/><path d="M21 23 L31 28 L21 33 Z" fill="#fff"/></svg>Final Cut Pro</span>
+</div></div>
+<div class="skill-block">
+<span class="eyebrow reveal">Services</span>
+<h3 class="reveal">What Can I Do For You</h3>
+<div class="service-list">
+<span class="tool">Sports Highlights</span><span class="tool">Documentary Editing</span>
+<span class="tool">Promo / Showreel</span><span class="tool">Music Video</span>
+<span class="tool">Short Film</span><span class="tool">Drama (নাটক)</span>
+<span class="tool">Live Broadcast Editing</span><span class="tool">Motion Graphics</span>
+<span class="tool">Color Grading</span>
+</div></div>
 </div></div></section>
 
 <section id="get-in-touch" class="cta-bar"><div class="wrap reveal r-left">
