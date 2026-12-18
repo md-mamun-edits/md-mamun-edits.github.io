@@ -148,15 +148,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr}.nav-links{display:none}nav{grid-template-columns:auto 1fr auto}section{padding:70px 0}.award{padding:34px 24px}}
 @media(max-width:600px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:120px}.hero-stats{grid-template-columns:1fr 1fr}.collage{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.c-hero{border-right-width:4px}.c-right{grid-template-rows:minmax(0,49fr) 5px minmax(0,51fr)}.c-smalls{gap:4px}}
 
-/* Fixed section indicator (like MD portfolio, red theme) */
-.section-indicator{position:fixed;right:28px;bottom:28px;z-index:60;width:112px;height:112px;border:2px solid var(--red);border-radius:50%;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;pointer-events:none;box-shadow:0 14px 38px rgba(0,0,0,.55)}
+/* Fixed section indicator + menu (like MD portfolio, red theme):
+   click = press/sink in, red outer glow, section list opens; click a section to jump */
+[id]{scroll-margin-top:92px}
+.section-nav{position:fixed;right:28px;bottom:28px;z-index:60}
+.section-indicator{width:112px;height:112px;border:2px solid var(--red);border-radius:50%;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;cursor:pointer;font:inherit;color:#fff;box-shadow:0 14px 38px rgba(0,0,0,.55);transition:transform .22s ease,box-shadow .35s ease,background .25s ease}
+.section-indicator:hover{background:rgba(20,0,3,.92)}
+.section-indicator:active{transform:scale(.90) translateY(3px);box-shadow:inset 0 10px 24px rgba(0,0,0,.85),0 0 0 4px rgba(227,38,54,.22),0 0 30px rgba(227,38,54,.75),0 0 70px rgba(227,38,54,.45)}
+.section-indicator:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.section-nav.open .section-indicator{transform:scale(.94) translateY(2px);box-shadow:inset 0 12px 28px rgba(0,0,0,.9),inset 0 -3px 10px rgba(227,38,54,.35),0 0 0 4px rgba(227,38,54,.20),0 0 32px rgba(227,38,54,.85),0 0 78px rgba(227,38,54,.50)}
 .section-indicator .si-tick{width:4px;height:14px;border-radius:99px;background:var(--red);margin-bottom:3px}
 .section-indicator .si-label{font-size:.62rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);line-height:1}
 .section-indicator .si-name{font-family:Archivo,Inter,sans-serif;font-size:1rem;font-weight:800;line-height:1.05;color:#fff;max-width:88px}
 .section-indicator.change .si-name{animation:si-in .45s ease both}
 @keyframes si-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(max-width:600px){.section-indicator{right:14px;bottom:14px;width:88px;height:88px}.section-indicator .si-name{font-size:.86rem;max-width:70px}.section-indicator .si-label{font-size:.54rem}}
-@media(prefers-reduced-motion:reduce){.section-indicator.change .si-name{animation:none}}
+.section-panel{position:absolute;right:0;bottom:calc(100% + 16px);width:218px;padding:14px;border:2px solid var(--red);border-radius:22px;background:rgba(0,0,0,.94);backdrop-filter:blur(12px);box-shadow:0 0 0 4px rgba(227,38,54,.16),0 0 34px rgba(227,38,54,.70),0 0 82px rgba(227,38,54,.38),0 24px 60px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .28s ease,transform .28s ease,visibility .28s}
+.section-nav.open .section-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.section-panel h2{font-size:.62rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin:2px 6px 10px}
+.section-panel a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;color:#fff;text-decoration:none;font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1;transition:background .22s ease,color .22s ease,transform .22s ease}
+.section-panel a::after{content:"↗";color:var(--red);font-size:.85rem}
+.section-panel a:hover,.section-panel a:focus-visible{background:var(--red);color:#000;transform:translateX(-3px);outline:none}
+.section-panel a:hover::after,.section-panel a:focus-visible::after{color:#000}
+.section-panel a.on{background:rgba(227,38,54,.18);box-shadow:inset 0 0 0 1px rgba(227,38,54,.65)}
+.section-panel a.on:hover{background:var(--red)}
+@media(max-width:600px){.section-nav{right:14px;bottom:14px}.section-indicator{width:88px;height:88px}.section-indicator .si-name{font-size:.86rem;max-width:70px}.section-indicator .si-label{font-size:.54rem}.section-panel{width:min(218px,calc(100vw - 28px))}}
+@media(prefers-reduced-motion:reduce){.section-indicator.change .si-name{animation:none}.section-indicator,.section-panel,.section-panel a{transition:none}}
 
 /* Custom scrollbar: red thumb on black track */
 html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
@@ -169,7 +185,10 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 <div class="nav-links"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#award">Award</a></div>
 <a class="mark" href="#top" aria-label="MD Mamun home">*</a>
 <div class="nav-right"><a href="#contact">Contact</a></div></nav></div></header>
-<div class="section-indicator" id="sectionIndicator" aria-hidden="true"><span class="si-tick"></span><span class="si-label">Section</span><span class="si-name" id="sectionName">Home</span></div>
+<div class="section-nav" id="sectionNav">
+<nav class="section-panel" id="sectionPanel" aria-label="Page sections"><h2>Sections</h2>
+<a href="#top" data-section="Home">Home</a><a href="#moments" data-section="Moments">Moments</a><a href="#about" data-section="About">About</a><a href="#work" data-section="Work">Work</a><a href="#reelgrid" data-section="Reels">Reels</a><a href="#award" data-section="Award">Award</a><a href="#contact" data-section="Contact">Contact</a></nav>
+<button class="section-indicator" id="sectionIndicator" type="button" aria-expanded="false" aria-controls="sectionPanel" aria-label="Open section list"><span class="si-tick"></span><span class="si-label">Section</span><span class="si-name" id="sectionName">Home</span></button></div>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
 <div><p class="hey">Hey there,</p><h1>I'm MD<br>Mamun</h1>
@@ -445,8 +464,10 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
 });
 
 // Fixed section indicator: current section name updates on scroll
+const siNav=document.getElementById('sectionNav');
 const siBox=document.getElementById('sectionIndicator');
 const siName=document.getElementById('sectionName');
+const siLinks=[...document.querySelectorAll('.section-panel a')];
 const siTargets=[
  ['Home',document.querySelector('.hero')],
  ['Moments',document.getElementById('moments')],
@@ -467,6 +488,7 @@ const siUpdate=()=>{
  });
  if(current!==siCurrent){
   siCurrent=current;siName.textContent=current;
+  siLinks.forEach(a=>a.classList.toggle('on',a.dataset.section===current));
   siBox.classList.remove('change');void siBox.offsetWidth;siBox.classList.add('change');
  }
 };
@@ -474,5 +496,15 @@ const siQueue=()=>{if(!siTicking){siTicking=true;requestAnimationFrame(siUpdate)
 window.addEventListener('scroll',siQueue,{passive:true});
 window.addEventListener('resize',siQueue);
 siUpdate();
+// Section circle click: sink in + red outer glow + section list; click a section to jump there
+const siSetOpen=open=>{
+ siNav.classList.toggle('open',open);
+ siBox.setAttribute('aria-expanded',String(open));
+ siBox.setAttribute('aria-label',open?'Close section list':'Open section list');
+};
+siBox.addEventListener('click',()=>siSetOpen(!siNav.classList.contains('open')));
+siLinks.forEach(a=>a.addEventListener('click',()=>siSetOpen(false)));
+document.addEventListener('click',e=>{if(siNav.classList.contains('open')&&!siNav.contains(e.target))siSetOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&siNav.classList.contains('open')){siSetOpen(false);siBox.focus()}});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script></body></html>
