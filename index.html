@@ -79,8 +79,9 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
 .vcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);overflow:hidden;transition:.3s}
 .vcard:hover{transform:translateY(-5px);border-color:rgba(227,38,54,.6)}
-.vcard video{width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
-.vcard.featured video{aspect-ratio:16/8.4}
+.vframe{width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vcard video{display:block;width:100%;height:100%;aspect-ratio:16/9;background:#000;object-fit:cover;object-position:center}
+.vcard.featured video{aspect-ratio:16/9;object-fit:cover}
 .vbody{padding:20px 24px;position:relative}.vbody h3{font-size:1.22rem;font-weight:800;margin-top:6px}
 .num{font-size:.85rem;font-weight:700;color:var(--muted)}.num i{font-style:normal;color:var(--red);font-family:Archivo;font-weight:900}
 .badge{position:absolute;right:20px;top:20px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px}
@@ -176,19 +177,19 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 <h2 class="title reveal">Featured work</h2>
 <p class="lead reveal">Showreels and standout broadcast edits first — the full archive follows below. Press play on any card.</p>
 <div class="vgrid"><article class="vcard featured" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/showreel.jpg" src="assets-light/showreel.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/showreel.jpg" src="assets-light/showreel.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 01 &nbsp;Promo / Showreel · 1:07</span><span class="badge">Featured</span>
 <h3>New Showreel</h3></div></article>
 <article class="vcard featured" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/portfolio-reel.jpg" src="assets-light/portfolio-reel.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/portfolio-reel.jpg" src="assets-light/portfolio-reel.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 02 &nbsp;Promo / Showreel · 2:02</span><span class="badge">Featured</span>
 <h3>MD Mamun — Portfolio Reel</h3></div></article>
 <article class="vcard featured" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/world-cup-promo.jpg" src="assets-light/world-cup-promo.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/world-cup-promo.jpg" src="assets-light/world-cup-promo.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 03 &nbsp;Sports · 3:18</span><span class="badge">Featured</span>
 <h3>World Cup Promo</h3></div></article>
 <article class="vcard featured" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/int-cricket-men.jpg" src="assets-light/int-cricket-men.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/int-cricket-men.jpg" src="assets-light/int-cricket-men.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 04 &nbsp;Sports · 4:19</span><span class="badge">Featured</span>
 <h3>International Cricket — Men</h3></div></article></div>
 <h2 class="title reveal" style="margin-top:80px">All work</h2>
@@ -197,83 +198,83 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 <button data-f="documentary">Documentary</button><button data-f="music">Music</button><button data-f="promo">Promo / Showreel</button>
 </div>
 <div class="vgrid" id="allgrid"><article class="vcard" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/world-cup.jpg" src="assets-light/world-cup.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/world-cup.jpg" src="assets-light/world-cup.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 01 &nbsp;Sports · 1:24</span>
 <h3>World Cup</h3></div></article>
 <article class="vcard" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/world-cup-final.jpg" src="assets-light/world-cup-final.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/world-cup-final.jpg" src="assets-light/world-cup-final.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 02 &nbsp;Sports · 2:33</span>
 <h3>World Cup Final</h3></div></article>
 <article class="vcard" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/int-cricket-women.jpg" src="assets-light/int-cricket-women.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/int-cricket-women.jpg" src="assets-light/int-cricket-women.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 03 &nbsp;Sports · 1:03</span>
 <h3>International Cricket — Women</h3></div></article>
 <article class="vcard" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/bd-vs-aus.jpg" src="assets-light/bd-vs-aus.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/bd-vs-aus.jpg" src="assets-light/bd-vs-aus.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 04 &nbsp;Sports · 12:34</span>
 <h3>Bangladesh vs Australia — 1st ODI Highlights</h3></div></article>
 <article class="vcard" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/messi.jpg" src="assets-light/messi.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/messi.jpg" src="assets-light/messi.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 05 &nbsp;Sports · 2:23</span>
 <h3>Messi</h3></div></article>
 <article class="vcard" data-cat="sports">
-<video controls preload="none" playsinline poster="assets-light/posters/bd-goal.jpg" src="assets-light/bd-goal.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/bd-goal.jpg" src="assets-light/bd-goal.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 06 &nbsp;Sports · 16:33</span>
 <h3>Bangladesh Goal — Match Programme</h3></div></article>
 <article class="vcard" data-cat="music">
-<video controls preload="none" playsinline poster="assets-light/posters/rangpur-riders.jpg" src="assets-light/rangpur-riders.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/rangpur-riders.jpg" src="assets-light/rangpur-riders.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 07 &nbsp;Music · 2:36</span>
 <h3>Rangpur Riders — Music Video</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/coast-guard.jpg" src="assets-light/coast-guard.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/coast-guard.jpg" src="assets-light/coast-guard.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 08 &nbsp;Documentary · 4:01</span>
 <h3>Coast Guard — Documentary</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/rifat-docu.jpg" src="assets-light/rifat-docu.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/rifat-docu.jpg" src="assets-light/rifat-docu.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 09 &nbsp;Documentary · 5:23</span>
 <h3>Rifat — Documentary</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/kabrera-rifat.jpg" src="assets-light/kabrera-rifat.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/kabrera-rifat.jpg" src="assets-light/kabrera-rifat.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 10 &nbsp;Documentary · 15:01</span>
 <h3>Kabrera Rifat — Documentary</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/july-biplob.jpg" src="assets-light/july-biplob.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/july-biplob.jpg" src="assets-light/july-biplob.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 11 &nbsp;Documentary · 2:15</span>
 <h3>July Biplob — AV</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/womens-day.jpg" src="assets-light/womens-day.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/womens-day.jpg" src="assets-light/womens-day.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 12 &nbsp;Documentary · 3:07</span>
 <h3>Women's Day — Final</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/cgfwa.jpg" src="assets-light/cgfwa.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/cgfwa.jpg" src="assets-light/cgfwa.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 13 &nbsp;Documentary · 4:36</span>
 <h3>CGFWA</h3></div></article>
 <article class="vcard" data-cat="documentary">
-<video controls preload="none" playsinline poster="assets-light/posters/doc-fiction.jpg" src="assets-light/doc-fiction.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/doc-fiction.jpg" src="assets-light/doc-fiction.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 14 &nbsp;Documentary · 1:07</span>
 <h3>Documentary & Fiction</h3></div></article>
 <article class="vcard" data-cat="music">
-<video controls preload="none" playsinline poster="assets-light/posters/musical.jpg" src="assets-light/musical.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/musical.jpg" src="assets-light/musical.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 15 &nbsp;Music · 5:20</span>
 <h3>5-Minute Musical Video</h3></div></article>
 <article class="vcard" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/trailer.jpg" src="assets-light/trailer.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/trailer.jpg" src="assets-light/trailer.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 16 &nbsp;Promo / Showreel · 0:39</span>
 <h3>Trailer — 1st Part</h3></div></article>
 <article class="vcard" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/final-mom.jpg" src="assets-light/final-mom.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/final-mom.jpg" src="assets-light/final-mom.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 17 &nbsp;Promo / Showreel · 1:30</span>
 <h3>Final Mom</h3></div></article>
 <article class="vcard" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/team.jpg" src="assets-light/team.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/team.jpg" src="assets-light/team.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 18 &nbsp;Promo / Showreel · 0:46</span>
 <h3>Team</h3></div></article>
 <article class="vcard" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/hamja.jpg" src="assets-light/hamja.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/hamja.jpg" src="assets-light/hamja.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 19 &nbsp;Promo / Showreel · 1:02</span>
 <h3>Hamja (Portrait)</h3></div></article>
 <article class="vcard" data-cat="promo">
-<video controls preload="none" playsinline poster="assets-light/posters/presentation.jpg" src="assets-light/presentation.mp4"></video>
+<div class="vframe"><video controls preload="none" playsinline poster="assets-light/posters/presentation.jpg" src="assets-light/presentation.mp4"></video></div>
 <div class="vbody"><span class="num"><i>*</i> 20 &nbsp;Promo / Showreel · 0:55</span>
 <h3>Portfolio Presentation</h3></div></article></div>
 </div></section>
