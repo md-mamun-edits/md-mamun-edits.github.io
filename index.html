@@ -109,10 +109,14 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .vcard.hero-feature .vbody{padding:26px 30px}
 .vcard.hero-feature .vbody h3{font-size:clamp(1.6rem,3.4vw,2.4rem)}
 /* Featured 5-video collage (MD 2026-12-19): big one smaller, 2 on top + 3 below, all real 16/9, no crop */
-.vgrid.featured-collage{grid-template-columns:repeat(6,1fr);gap:14px;align-items:start}
-.featured-collage .vcard{grid-column:span 2}
+/* Top-two level fix: stretch cards + equal title area so both bottoms align exactly.
+   Both videos are 960x540 (16/9), so no zoom/crop is needed. */
+.vgrid.featured-collage{grid-template-columns:repeat(6,1fr);gap:14px;align-items:stretch}
+.featured-collage .vcard{grid-column:span 2;display:flex;flex-direction:column;height:100%}
 .featured-collage .vcard:nth-child(1),.featured-collage .vcard:nth-child(2){grid-column:span 3}
-.featured-collage .vbody{padding:16px 18px}
+.featured-collage .vframe{flex:0 0 auto}
+.featured-collage .vbody{padding:16px 18px;flex:1 1 auto}
+.featured-collage .vcard:nth-child(1) .vbody,.featured-collage .vcard:nth-child(2) .vbody{min-height:108px}
 .featured-collage .vbody h3{font-size:1.05rem}
 .featured-collage .hero-feature .vbody{padding:18px 22px}
 .featured-collage .hero-feature .vbody h3{font-size:clamp(1.3rem,2.2vw,1.7rem)}
