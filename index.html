@@ -137,6 +137,40 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .service-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media(max-width:860px){.skill-blocks{grid-template-columns:1fr;gap:44px}}
 @media(max-width:520px){.software-grid{grid-template-columns:1fr}}
+/* vMix Replay Operator — extra live-broadcast skill, MD 2026-12-19 */
+.vmix-sec{background:var(--panel);position:relative;overflow:hidden}
+.vmix-sec::before{content:"REPLAY";position:absolute;right:-1%;top:2%;font-family:Archivo,Inter,sans-serif;font-size:clamp(5rem,14vw,12rem);font-weight:900;letter-spacing:.02em;color:rgba(227,38,54,.07);line-height:1;pointer-events:none}
+.vmix-head{position:relative;z-index:1;max-width:820px}
+.vmix-head h2{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800;text-transform:uppercase;margin:12px 0 18px;line-height:1.02}
+.vmix-head h2::after{content:"";display:block;width:92px;height:6px;background:var(--red);margin-top:20px}
+.vmix-logo{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 18px;border:1px solid var(--line);background:#000;font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:.01em}
+.vmix-logo svg{width:42px;height:42px;flex:none}
+.vmix-logo small{display:block;font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.vmix-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;margin-top:52px;position:relative;z-index:1}
+.vmix-flow{display:grid;gap:0;margin-top:8px}
+.vmix-step{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:20px 4px;border-top:1px solid var(--line);transition:background .25s ease,color .25s ease,transform .25s ease}
+.vmix-step:last-child{border-bottom:1px solid var(--line)}
+.vmix-step b{font-family:Archivo,Inter,sans-serif;font-size:1.5rem;color:var(--red);line-height:1}
+.vmix-step h3{font-size:1.08rem;font-weight:800;margin-bottom:6px}
+.vmix-step p{color:var(--muted);line-height:1.55}
+.vmix-step:hover{background:var(--red);color:#000;transform:translateX(6px)}
+.vmix-step:hover b,.vmix-step:hover p{color:#000}
+.vmix-media{border:1px solid var(--line);border-top:4px solid var(--red);background:#000;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.vmix-media svg{width:100%;height:auto;display:block}
+.vmix-placeholder{margin-top:18px;border:1.5px dashed rgba(227,38,54,.75);padding:22px;text-align:center;background:rgba(227,38,54,.06)}
+.vmix-placeholder strong{display:block;font-family:Archivo,Inter,sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em}
+.vmix-placeholder span{display:block;margin-top:7px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.vmix-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px;position:relative;z-index:1}
+.vmix-card{padding:26px 22px;border:1px solid var(--line);background:#000;transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease}
+.vmix-card svg{width:44px;height:44px;color:var(--red);margin-bottom:18px;transition:color .25s ease,transform .25s ease}
+.vmix-card h3{font-size:1.08rem;font-weight:800;margin-bottom:9px}
+.vmix-card p{color:var(--muted);line-height:1.55;font-size:.95rem}
+.vmix-card:hover{background:var(--red);border-color:var(--red);color:#000;transform:translateY(-5px)}
+.vmix-card:hover svg{color:#000;transform:scale(1.08) rotate(-3deg)}
+.vmix-card:hover p{color:#000}
+.vmix-card.reveal,.vmix-step.reveal{transition:opacity 1.05s ease,transform 1.05s ease,background .25s ease,border-color .25s ease,color .25s ease}
+@media(max-width:960px){.vmix-grid{grid-template-columns:1fr;gap:42px}.vmix-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.vmix-cards{grid-template-columns:1fr}.vmix-step{grid-template-columns:46px 1fr}.vmix-media{padding:14px}}
 /* Red CTA bar — restored above Contact, WhatsApp button inside */
 .cta-bar{background:var(--red);color:#fff;padding:96px 0}
 .cta-bar h2{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;line-height:1.08}
@@ -220,7 +254,7 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 <div class="nav-right"><a href="#contact">Contact</a></div></nav></div></header>
 <div class="section-nav" id="sectionNav">
 <nav class="section-panel" id="sectionPanel" aria-label="Page sections"><h2>Sections</h2>
-<a href="#top" data-section="Home">Home</a><a href="#moments" data-section="Moments">Moments</a><a href="#about" data-section="About">About</a><a href="#experience" data-section="Experience">Experience</a><a href="#work" data-section="Work">Work</a><a href="#reelgrid" data-section="Reels">Reels</a><a href="#award" data-section="Award">Award</a><a href="#contact" data-section="Contact">Contact</a></nav>
+<a href="#top" data-section="Home">Home</a><a href="#moments" data-section="Moments">Moments</a><a href="#about" data-section="About">About</a><a href="#experience" data-section="Experience">Experience</a><a href="#work" data-section="Work">Work</a><a href="#reelgrid" data-section="Reels">Reels</a><a href="#award" data-section="Award">Award</a><a href="#vmix" data-section="vMix">vMix Replay</a><a href="#contact" data-section="Contact">Contact</a></nav>
 <button class="section-indicator" id="sectionIndicator" type="button" aria-expanded="false" aria-controls="sectionPanel" aria-label="Open section list"><span class="si-tick"></span><span class="si-label">Section</span><span class="si-name" id="sectionName">Home</span></button></div>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
@@ -428,6 +462,46 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 </div></div>
 </div></div></section>
 
+<section id="vmix" class="vmix-sec"><div class="wrap">
+<div class="vmix-head reveal r-left">
+<span class="eyebrow">Extra Skill &mdash; Live Broadcast</span>
+<h2>vMix <span class="red">Replay</span> Operator</h2>
+<p class="lead">Beyond the edit timeline &mdash; live in the broadcast room. As a vMix Replay Operator, I capture the decisive moment the second it happens and put it back on air: the right camera angle, in smooth slow motion, exactly when the director calls for it.</p>
+<div class="vmix-logo"><svg viewBox="0 0 48 48" role="img" aria-label="vMix style replay mark"><rect width="48" height="48" rx="10" fill="#E32636"/><path d="M13 13l11 22L35 13h-8l-3 8-3-8z" fill="#fff"/></svg><span>vMix<small>Instant Replay</small></span></div>
+</div>
+<div class="vmix-grid">
+<div class="vmix-flow">
+<div class="vmix-step"><b>01</b><div><h3>Watch every angle, live</h3><p>Multiple camera feeds record continuously at the same time, so no goal, wicket or finish-line moment is ever missed.</p></div></div>
+<div class="vmix-step"><b>02</b><div><h3>Mark In &mdash; Mark Out</h3><p>The key moment is marked in and out on the fly, building a clean replay event in seconds while play continues.</p></div></div>
+<div class="vmix-step"><b>03</b><div><h3>Slow it down, show the truth</h3><p>Playback speed is controlled precisely &mdash; full-speed, slow motion or frame by frame &mdash; from the best available angle.</p></div></div>
+<div class="vmix-step"><b>04</b><div><h3>On the director&rsquo;s call</h3><p>Replay goes to air on cue and returns cleanly to live play. Marked events also build half-time and post-match highlight reels.</p></div></div>
+</div>
+<div class="vmix-media reveal r-right">
+<svg viewBox="0 0 640 420" role="img" aria-label="vMix replay multi-view illustration: four camera feeds, replay channels and a mark in out timeline">
+<rect width="640" height="420" fill="#0a0a0a"/>
+<rect x="18" y="18" width="286" height="150" fill="#171717" stroke="#333"/><rect x="330" y="18" width="292" height="150" fill="#171717" stroke="#E32636" stroke-width="3"/>
+<rect x="18" y="182" width="286" height="120" fill="#171717" stroke="#333"/><rect x="330" y="182" width="140" height="120" fill="#171717" stroke="#333"/><rect x="482" y="182" width="140" height="120" fill="#171717" stroke="#333"/>
+<g font-family="Archivo,Arial,sans-serif" font-weight="800"><text x="34" y="46" fill="#fff" font-size="19">CAM 1</text><text x="346" y="46" fill="#E32636" font-size="19">REPLAY A</text><text x="34" y="210" fill="#fff" font-size="19">CAM 2</text><text x="346" y="210" fill="#fff" font-size="17">CAM 3</text><text x="498" y="210" fill="#fff" font-size="17">CAM 4</text></g>
+<circle cx="161" cy="98" r="30" fill="none" stroke="#E32636" stroke-width="5"/><path d="M150 80l34 18-34 18z" fill="#fff"/>
+<path d="M392 128a44 44 0 1 1 12-34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M398 76l8 22-23-3z" fill="#E32636"/>
+<rect x="18" y="326" width="604" height="14" fill="#262626"/><rect x="150" y="326" width="310" height="14" fill="#E32636"/>
+<path d="M150 318v30M460 318v30" stroke="#fff" stroke-width="5"/>
+<g font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15"><text x="18" y="376" fill="#aaa">LIVE TIMELINE</text><text x="150" y="376" fill="#fff">MARK IN</text><text x="398" y="376" fill="#fff">MARK OUT</text><text x="520" y="376" fill="#E32636">SLOW-MO</text></g>
+<rect x="18" y="392" width="604" height="4" fill="#E32636"/>
+</svg>
+<div class="vmix-placeholder"><strong>Photo / Video Coming Soon</strong><span>Replay desk photos and live match clips will be added here.</span></div>
+</div>
+</div>
+<div class="vmix-cards">
+<article class="vmix-card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16a15 15 0 1 1-2 12"/><path d="M8 8v9h9"/><path d="M21 17l12 7-12 7z" fill="currentColor" stroke="none"/></svg><h3>Instant Replay</h3><p>Jump back to any moment of the match and replay it within seconds of it happening.</p></article>
+<article class="vmix-card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="17" height="13" rx="2"/><rect x="26" y="7" width="17" height="13" rx="2"/><rect x="5" y="25" width="17" height="13" rx="2"/><rect x="26" y="25" width="17" height="13" rx="2"/><circle cx="13.5" cy="13.5" r="2.5" fill="currentColor" stroke="none"/><circle cx="34.5" cy="31.5" r="2.5" fill="currentColor" stroke="none"/></svg><h3>Multi-Camera Angles</h3><p>Every camera records together, so the replay always uses the clearest, most telling angle.</p></article>
+<article class="vmix-card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 38h36"/><path d="M12 38V12"/><path d="M12 12l10 6-10 6"/><path d="M36 38V12"/><path d="M36 12L26 18l10 6"/></svg><h3>Mark In / Mark Out</h3><p>Precise in and out points, set on the fly &mdash; clean starts, clean endings, no dead frames.</p></article>
+<article class="vmix-card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path d="M24 26L24 15M24 26l8 5"/><path d="M18 5h12M24 5v5"/></svg><h3>Slow-Motion Control</h3><p>Smooth speed ramping from full pace down to frame-by-frame for the finest detail.</p></article>
+<article class="vmix-card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32M8 24h32M8 38h20"/><path d="M34 32l10 6-10 6z" fill="currentColor" stroke="none"/></svg><h3>Highlight Reels</h3><p>Marked events become ready highlight packages for half-time, full-time and social clips.</p></article>
+<article class="vmix-card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h34v22H7z"/><path d="M7 18l4-9h30l-4 9"/><path d="M16 9l4 9M27 9l4 9M38 9l3 9"/><path d="M20 26l11 5-11 5z" fill="currentColor" stroke="none"/></svg><h3>Director&rsquo;s Call Ready</h3><p>Calm, fast and accurate under live pressure &mdash; replay on cue, back to live on cue.</p></article>
+</div>
+</div></section>
+
 <section id="get-in-touch" class="cta-bar"><div class="wrap reveal r-left">
 <h2>Have a project?<br>Let's get in touch</h2>
 <p>Sports broadcasting, highlights, documentary and post production &mdash; let's work together.</p>
@@ -479,7 +553,7 @@ const tag=(sel,cls,stagger)=>document.querySelectorAll(sel).forEach((el,i)=>{
 tag('.hero-grid>div',i=>i===1?'r-right':'r-left');
 tag('.hstat',null,3);tag('.exp-item','r-left',4);tag('.work-row',i=>i%2?'r-right':'r-left',2);tag('.chip',null,5);
 tag('.filters button',null,5);tag('.vcard',i=>i%2?'r-right':'r-left',2);
-tag('.tool',null,4);tag('footer .wrap>span',i=>i?'r-right':'r-left');
+tag('.tool',null,4);tag('.vmix-card',i=>i%2?'r-right':'r-left',3);tag('.vmix-step','r-left',4);tag('footer .wrap>span',i=>i?'r-right':'r-left');
 const io=new IntersectionObserver(es=>es.forEach(e=>{
  e.target.classList.toggle('in',e.isIntersecting);
 }),{threshold:.35,rootMargin:'0px 0px -22% 0px'});
@@ -540,6 +614,7 @@ const siTargets=[
  ['Work',document.getElementById('work')],
  ['Reels',document.getElementById('reelgrid')],
  ['Award',document.getElementById('award')],
+ ['vMix',document.getElementById('vmix')],
  ['Contact',document.getElementById('get-in-touch')],
  ['Contact',document.getElementById('contact')]
 ].filter(x=>x[1]);
