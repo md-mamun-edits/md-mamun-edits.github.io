@@ -207,6 +207,30 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .vmix-card.reveal,.vmix-step.reveal{transition:opacity 1.05s ease,transform 1.05s ease,background .25s ease,border-color .25s ease,color .25s ease}
 @media(max-width:960px){.vmix-grid{grid-template-columns:1fr;gap:42px}.vmix-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.vmix-cards{grid-template-columns:1fr}.vmix-step{grid-template-columns:46px 1fr}.vmix-media{padding:14px}}
+
+/* Cricket roots — registered DCL player, MD 2026-12-20 (no league logo; equipment vectors) */
+.cricket-sec{background:#000;position:relative;overflow:hidden}
+.cricket-sec::before{content:"CRICKET";position:absolute;left:-1%;top:1%;font-family:Archivo,Inter,sans-serif;font-size:clamp(5rem,14vw,12rem);font-weight:900;color:rgba(227,38,54,.07);line-height:1;pointer-events:none}
+.cricket-head{position:relative;z-index:1;max-width:860px}
+.cricket-head h2{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800;text-transform:uppercase;margin:12px 0 18px;line-height:1.02}
+.cricket-head h2::after{content:"";display:block;width:92px;height:6px;background:var(--red);margin-top:20px}
+.cricket-reg{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:14px 20px;border:1px solid var(--line);border-left:6px solid var(--red);background:var(--panel);font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.cricket-reg b{color:var(--red);font-size:1.5rem;letter-spacing:.04em}
+.cricket-photos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px;position:relative;z-index:1}
+.cricket-photo{margin:0;border:1px solid var(--line);border-top:4px solid var(--red);background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+.cricket-photo img{width:100%;height:100%;aspect-ratio:8/5;object-fit:cover;display:block;transition:transform .6s ease}
+.cricket-photo:hover img{transform:scale(1.03)}
+.cricket-photo figcaption{padding:16px 20px;font-weight:700;color:#fff}
+.cricket-photo figcaption span{color:var(--red)}
+.cricket-kit{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;position:relative;z-index:1}
+.cricket-kit article{padding:24px 20px;border:1px solid var(--line);background:var(--panel);transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease}
+.cricket-kit svg{width:52px;height:52px;color:var(--red);margin-bottom:14px;transition:color .25s ease,transform .25s ease}
+.cricket-kit h3{font-size:1.02rem;font-weight:800}
+.cricket-kit article:hover{background:var(--red);border-color:var(--red);color:#000;transform:translateY(-5px)}
+.cricket-kit article:hover svg{color:#000;transform:scale(1.08) rotate(-3deg)}
+.cricket-photo.reveal,.cricket-kit article.reveal{transition:opacity 1.05s ease,transform 1.05s ease,background .25s ease,border-color .25s ease,color .25s ease}
+@media(max-width:860px){.cricket-photos{grid-template-columns:1fr}.cricket-kit{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.cricket-kit{grid-template-columns:1fr}}
 /* Red CTA bar — restored above Contact, WhatsApp button inside; faint shadow star (MD 2026-12-19) */
 .cta-bar{background:var(--red);color:#fff;padding:96px 0;position:relative;overflow:hidden}
 .cta-bar::after{content:"";position:absolute;z-index:0;right:-3%;top:50%;width:clamp(520px,52vw,780px);aspect-ratio:1;transform:translateY(-50%) rotate(-6deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='18' width='15' height='64' rx='3' fill='%23000'/%3E%3Crect x='7' y='27' width='9' height='20' fill='%23E32636'/%3E%3Crect x='7' y='53' width='9' height='20' fill='%23E32636'/%3E%3Crect x='23' y='18' width='15' height='64' rx='3' fill='%23000'/%3E%3Crect x='26' y='27' width='9' height='20' fill='%23E32636'/%3E%3Crect x='26' y='53' width='9' height='20' fill='%23E32636'/%3E%3Crect x='42' y='18' width='15' height='64' rx='3' fill='%23000'/%3E%3Crect x='45' y='27' width='9' height='20' fill='%23E32636'/%3E%3Crect x='45' y='53' width='9' height='20' fill='%23E32636'/%3E%3Crect x='61' y='18' width='15' height='64' rx='3' fill='%23000'/%3E%3Crect x='64' y='27' width='9' height='20' fill='%23E32636'/%3E%3Crect x='64' y='53' width='9' height='20' fill='%23E32636'/%3E%3Crect x='80' y='18' width='15' height='64' rx='3' fill='%23000'/%3E%3Crect x='83' y='27' width='9' height='20' fill='%23E32636'/%3E%3Crect x='83' y='53' width='9' height='20' fill='%23E32636'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.22;pointer-events:none}
@@ -292,7 +316,7 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 <div class="nav-right"><a href="#contact">Contact</a></div></nav></div></header>
 <div class="section-nav" id="sectionNav">
 <nav class="section-panel" id="sectionPanel" aria-label="Page sections"><h2>Sections</h2>
-<a href="#top" data-section="Home">Home</a><a href="#moments" data-section="Moments">Moments</a><a href="#about" data-section="About">About</a><a href="#experience" data-section="Experience">Experience</a><a href="#work" data-section="Work">Work</a><a href="#reelgrid" data-section="Reels">Reels</a><a href="#award" data-section="Award">Award</a><a href="#vmix" data-section="vMix">vMix Replay</a><a href="#contact" data-section="Contact">Contact</a></nav>
+<a href="#top" data-section="Home">Home</a><a href="#moments" data-section="Moments">Moments</a><a href="#about" data-section="About">About</a><a href="#experience" data-section="Experience">Experience</a><a href="#work" data-section="Work">Work</a><a href="#reelgrid" data-section="Reels">Reels</a><a href="#award" data-section="Award">Award</a><a href="#vmix" data-section="vMix">vMix Replay</a><a href="#cricket" data-section="Cricket">Cricket Roots</a><a href="#contact" data-section="Contact">Contact</a></nav>
 <button class="section-indicator" id="sectionIndicator" type="button" aria-expanded="false" aria-controls="sectionPanel" aria-label="Open section list"><span class="si-tick"></span><span class="si-label">Section</span><span class="si-name" id="sectionName">Home</span></button></div>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
@@ -531,6 +555,26 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 </div>
 </div></section>
 
+
+<section id="cricket" class="cricket-sec"><div class="wrap">
+<div class="cricket-head reveal r-left">
+<span class="eyebrow">Cricket Roots &mdash; The Player</span>
+<h2>Before the edit,<br><span class="red">the game</span> itself</h2>
+<p class="lead">I am a registered player in the Dhaka Cricket League (DCL). My Registration Log Number is 8403.</p>
+<div class="cricket-reg"><span>Dhaka Cricket League</span><b>Reg. 8403</b></div>
+</div>
+<div class="cricket-photos">
+<figure class="cricket-photo reveal r-left"><img src="assets-light/cricket-player-id.jpg" alt="MD Mamun registered player identity card, Cricket Committee of Dhaka Metropolitan" loading="lazy"><figcaption><span>*</span> Registered Player &mdash; MD Mamun</figcaption></figure>
+<figure class="cricket-photo reveal r-right"><img src="assets-light/cricket-team.jpg" alt="MD Mamun with his cricket team in whites" loading="lazy"><figcaption><span>*</span> The Team &mdash; in whites</figcaption></figure>
+</div>
+<div class="cricket-kit" aria-label="Cricket equipment">
+<article><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 6l7 7-16 24-8 14c-1 3-5 4-8 2l-4-4c-2-3-1-7 2-8l14-8z"/><path d="M40 6l9-2-2 9M27 31l6 6"/></svg><h3>The Bat</h3></article>
+<article><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M18 13c8 10 8 28 0 38M46 13c-8 10-8 28 0 38" stroke-dasharray="4 5"/></svg><h3>The Ball</h3></article>
+<article><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v36M32 20v36M48 20v36"/><path d="M13 12h14M37 12h14M20 12v6M44 12v6"/><path d="M8 58h48"/></svg><h3>The Stumps</h3></article>
+<article><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 38a20 20 0 0 1 40 0"/><path d="M8 38h48M16 38v10h32V38M24 38v10M32 38v10M40 38v10M16 43h32"/></svg><h3>Helmet &amp; Gloves</h3></article>
+</div>
+</div></section>
+
 <section id="get-in-touch" class="cta-bar"><div class="wrap reveal r-left">
 <h2>Have a project?<br>Let's get in touch</h2>
 <p>Sports broadcasting, highlights, documentary and post production &mdash; let's work together.</p>
@@ -582,7 +626,7 @@ const tag=(sel,cls,stagger)=>document.querySelectorAll(sel).forEach((el,i)=>{
 tag('.hero-grid>div',i=>i===1?'r-right':'r-left');
 tag('.hstat',null,3);tag('.exp-item','r-left',4);tag('.work-row',i=>i%2?'r-right':'r-left',2);tag('.chip',null,5);
 tag('.filters button',null,5);tag('.vcard:not(.featured)',i=>i%2?'r-right':'r-left',2);
-tag('.tool',null,4);tag('.vmix-card',i=>i%2?'r-right':'r-left',3);tag('.vmix-step','r-left',4);tag('footer .wrap>span',i=>i?'r-right':'r-left');
+tag('.tool',null,4);tag('.cricket-kit article',i=>i%2?'r-right':'r-left',4);tag('.vmix-card',i=>i%2?'r-right':'r-left',3);tag('.vmix-step','r-left',4);tag('footer .wrap>span',i=>i?'r-right':'r-left');
 const io=new IntersectionObserver(es=>es.forEach(e=>{
  e.target.classList.toggle('in',e.isIntersecting);
 }),{threshold:.35,rootMargin:'0px 0px -22% 0px'});
@@ -652,6 +696,7 @@ const siTargets=[
  ['Reels',document.getElementById('reelgrid')],
  ['Award',document.getElementById('award')],
  ['vMix',document.getElementById('vmix')],
+ ['Cricket',document.getElementById('cricket')],
  ['Contact',document.getElementById('get-in-touch')],
  ['Contact',document.getElementById('contact')]
 ].filter(x=>x[1]);
