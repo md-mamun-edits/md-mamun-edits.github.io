@@ -217,9 +217,9 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .cricket-reg{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:14px 20px;border:1px solid var(--line);border-left:6px solid var(--red);background:var(--panel);font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .cricket-reg b{color:var(--red);font-size:1.5rem;letter-spacing:.04em}
 .cricket-photos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px;position:relative;z-index:1}
-.cricket-photo{margin:0;border:1px solid var(--line);border-top:4px solid var(--red);background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
-.cricket-photo img{width:100%;height:100%;aspect-ratio:8/5;object-fit:cover;display:block;transition:transform .6s ease}
-.cricket-photo:hover img{transform:scale(1.03)}
+.cricket-photo{margin:0;border:1px solid var(--line);border-top:4px solid var(--red);background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;align-self:start}
+.cricket-photo img{width:100%;height:auto;object-fit:contain;background:#000;display:block}
+
 .cricket-photo figcaption{padding:16px 20px;font-weight:700;color:#fff}
 .cricket-photo figcaption span{color:var(--red)}
 .cricket-kit{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;position:relative;z-index:1}
