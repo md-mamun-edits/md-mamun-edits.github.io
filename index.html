@@ -39,7 +39,7 @@ h2.title::after{content:"";display:block;width:92px;height:6px;background:var(--
 .btn-outline{border-color:rgba(255,255,255,.45)}.btn-outline:hover{border-color:var(--red);color:var(--red)}
 header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(0,0,0,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 0}
-.nav-links{display:flex;gap:32px;font-weight:500}.nav-links a:hover{color:var(--red)}
+.nav-links{display:flex;gap:32px;font-weight:500}.nav-links a,.nav-right a{transition:color .12s ease}.nav-links a:hover{color:var(--red)}
 .mark{font-family:Archivo;font-size:2.2rem;font-weight:900;color:var(--red);line-height:.6}
 .nav-right{justify-self:end;font-weight:600}.nav-right a:hover{color:var(--red)}
 .hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 80px}
@@ -82,7 +82,7 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
 .exp-list{border-top:1px solid var(--line);margin-top:22px}
 .exp-item{display:flex;justify-content:space-between;gap:20px;padding:20px 6px;border-bottom:1px solid var(--line)}
-.exp-item:hover{background:var(--panel)}.exp-item p{color:var(--muted);font-size:.92rem}
+.exp-item{transition:background .12s ease,color .12s ease}.exp-item:hover{background:var(--panel)}.exp-item p{color:var(--muted);font-size:.92rem}
 .exp-item .tag{color:var(--red);font-family:Archivo;font-weight:800;font-size:.85rem;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .chip{border:1px solid rgba(227,38,54,.65);padding:9px 18px;font-weight:600;color:#fff;background:transparent;transition:background .12s ease,border-color .12s ease,color .12s ease}.chip b{color:var(--red);transition:color .12s ease}.chip:hover{background:var(--red);border-color:var(--red);color:#000}.chip:hover b{color:#000}
@@ -252,7 +252,7 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .wa-btn svg,.fb-btn svg{width:24px;height:24px;flex:none}
 .wa-btn:hover,.fb-btn:hover{background:#000;color:#fff;transform:translateY(-2px)}
 .contact-list{list-style:none;display:grid;gap:18px;font-weight:600;font-size:1.05rem}
-.contact-list a:hover{color:var(--red)}
+.contact-list a{transition:color .12s ease}.contact-list a:hover{color:var(--red)}
 .contact-list .arrow{color:var(--red);font-weight:800}
 .in-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--red);color:#fff;font-size:.78rem;font-weight:800;border-radius:3px;vertical-align:-4px;margin-right:8px}
 .contact-form{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);padding:34px;display:grid;gap:20px}
@@ -260,7 +260,7 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1
 .contact-form input,.contact-form select,.contact-form textarea{background:#000;border:1px solid var(--line);color:#fff;font:inherit;font-size:1rem;letter-spacing:normal;text-transform:none;padding:15px 16px;width:100%;border-radius:0}
 .contact-form textarea{min-height:132px;resize:vertical}
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:#8a8a8a}
-.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.contact-form input,.contact-form select,.contact-form textarea{transition:border-color .12s ease,outline-color .12s ease}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
 .contact-form button{background:var(--red);color:#fff;border:1px solid var(--red);font:inherit;font-weight:700;font-size:1.02rem;padding:17px 24px;cursor:pointer;transition:.12s;width:100%}
 .contact-form button:hover{background:#ff3b4d;border-color:#ff3b4d;transform:translateY(-2px)}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:44px}.contact-form{padding:26px 22px}}
@@ -310,6 +310,8 @@ html{scrollbar-width:thin;scrollbar-color:#E32636 #0a0a0a}
 ::-webkit-scrollbar-track{background:#0a0a0a}
 ::-webkit-scrollbar-thumb{background:#E32636;border-radius:999px;border:2px solid #0a0a0a}
 ::-webkit-scrollbar-thumb:hover{background:#ff3b4d}
+/* Instant hover everywhere: same .12s ease, no delay (scroll reveal untouched) */
+.btn:hover,.nav-links a:hover,.nav-right a:hover,.exp-item:hover,.chip:hover,.work-row:hover,.filters button:hover,.vcard:hover,.featured-collage .vcard:hover,.tool:hover,.software:hover,.vmix-step:hover,.vmix-card:hover,.vmix-card:hover svg,.cricket-kit article:hover,.cricket-kit article:hover svg,.wa-btn:hover,.fb-btn:hover,.contact-list a:hover,.contact-form button:hover,.section-indicator:hover,.section-panel a:hover{transition:background .12s ease,background-color .12s ease,color .12s ease,border-color .12s ease,transform .12s ease,box-shadow .12s ease,padding-left .12s ease!important;transition-delay:0s!important}
 </style><noscript><style>.reveal,.c-hero,.c-group,.c-small{opacity:1!important;transform:none!important}.c-hbar{transform:none!important}.c-hero{border-right-color:var(--red)!important}</style></noscript></head><body>
 <header><div class="wrap"><nav aria-label="Main">
 <div class="nav-links"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#award">Award</a></div>
